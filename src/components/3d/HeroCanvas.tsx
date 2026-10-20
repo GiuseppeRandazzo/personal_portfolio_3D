@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import React, { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import HologramOrb from "./HologramOrb";
+import React, { Suspense } from 'react';
+import { Canvas } from '@react-three/fiber';
+import HologramOrb from './HologramOrb';
 
 /**
- * Scheletro di caricamento leggero mostrato in Suspense per ottimizzare i Web Vitals
+ * Scheletro di caricamento mostrato durante l'inizializzazione del motore WebGL
  */
 function CanvasSkeleton() {
   return (
     <div className="flex h-full w-full items-center justify-center">
       <div className="relative flex items-center justify-center">
-        <div className="h-44 w-44 rounded-full border border-cyber-cyan/30 animate-ping opacity-25" />
+        <div className="h-48 w-48 rounded-full border border-cyber-cyan/30 animate-ping opacity-25" />
         <div className="absolute h-36 w-36 rounded-full border-2 border-dashed border-cyber-purple/50 animate-spin" />
-        <div className="absolute h-24 w-24 rounded-full bg-gradient-to-tr from-cyber-cyan/20 to-cyber-purple/20 blur-xl" />
-        <span className="absolute text-xs tracking-widest text-cyber-cyan/80 uppercase font-mono">
-          3D Engine...
+        <div className="absolute h-24 w-24 rounded-full bg-gradient-to-tr from-cyber-cyan/25 to-cyber-purple/25 blur-xl" />
+        <span className="absolute text-xs tracking-widest text-cyber-cyan/90 uppercase font-mono">
+          BOOT 3D CORE...
         </span>
       </div>
     </div>
@@ -24,32 +24,26 @@ function CanvasSkeleton() {
 
 /**
  * Canvas 3D principale per la Hero Section
- * Integra luci ambientali, point light dinamica e telecamera prospettica tarata
+ * Include luci direzionali, point light tricolori (ciano, viola, ambra) e telecamera ottimizzata
  */
 export default function HeroCanvas() {
   return (
-    <div className="relative h-full w-full min-h-[380px] lg:min-h-[500px]">
+    <div className="relative h-full w-full min-h-[400px] lg:min-h-[540px]">
       <Suspense fallback={<CanvasSkeleton />}>
         <Canvas
-          camera={{ position: [0, 0, 5], fov: 45 }}
-          dpr={[1, 2]} // Limita il DPR a 2 per massimizzare la resa su schermi Retina senza cali di FPS
-          gl={{
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance",
-          }}
-          className="cursor-grab active:cursor-grabbing">
-          {/* Illuminazione della scena */}
-          <ambientLight intensity={0.7} />
-          <directionalLight
-            position={[10, 10, 5]}
-            intensity={1.5}
-            color="#ffffff"
-          />
-          <pointLight position={[-8, -5, -4]} intensity={2.5} color="#8b5cf6" />
-          <pointLight position={[5, 8, 3]} intensity={3.0} color="#00f5ff" />
+          camera={{ position: [0, 0, 5.9], fov: 45 }}
+          dpr={[1, 2]}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          className="cursor-pointer active:scale-[0.99] transition-transform"
+        >
+          {/* Illuminazione volumetrica multilivello */}
+          <ambientLight intensity={0.65} />
+          <directionalLight position={[10, 10, 6]} intensity={1.8} color="#ffffff" />
+          <pointLight position={[-7, -5, -3]} intensity={2.8} color="#a855f7" />
+          <pointLight position={[6, 7, 4]} intensity={3.2} color="#00f5ff" />
+          <pointLight position={[0, -6, 3]} intensity={1.6} color="#f59e0b" />
 
-          {/* Scultura Olografica 3D */}
+          {/* Cybernetic Voice & Code Core */}
           <HologramOrb />
         </Canvas>
       </Suspense>

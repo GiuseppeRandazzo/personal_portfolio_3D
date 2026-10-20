@@ -3,9 +3,10 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import RecruiterBot from '@/components/ai/RecruiterBot';
+import CursorSpotlight from '@/components/ui/CursorSpotlight';
 
 export const metadata: Metadata = {
-  title: 'Giuseppe Randazzo | Front-End & 3D WebGL Developer',
+  title: 'Giuseppe Randazzo | Front-End, 3D WebGL & Voice Developer',
   description:
     'Portfolio Personale 3D di Giuseppe Randazzo. Sviluppatore Front-End / Full-Stack specializzato in Next.js, Three.js, Groq AI e con background unico in dizione e doppiaggio.',
   keywords: [
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#060913',
+  themeColor: '#03050c',
   width: 'device-width',
   initialScale: 1,
 };
@@ -46,10 +47,13 @@ export default function RootLayout({
   return (
     <html lang="it" className="dark">
       <body className="bg-background text-slate-100 font-sans antialiased selection:bg-cyber-cyan selection:text-slate-950">
-        {/* Griglia cyber e bagliore di background */}
-        <div className="fixed inset-0 pointer-events-none -z-10 bg-cyber-grid opacity-20" />
+        {/* Fascio di luce ambientale che segue il cursore */}
+        <CursorSpotlight />
 
-        {/* Barra di Navigazione Fissa */}
+        {/* Griglia cyber prospettica di background */}
+        <div className="fixed inset-0 pointer-events-none -z-10 cyber-grid-perspective" />
+
+        {/* Barra di Navigazione a Capsula Fluttuante */}
         <Navbar />
 
         {/* Contenuto Principale */}
@@ -64,4 +68,3 @@ export default function RootLayout({
     </html>
   );
 }
-

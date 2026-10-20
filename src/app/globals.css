@@ -4,8 +4,8 @@
 
 :root {
   --foreground-rgb: 243, 244, 246;
-  --background-start-rgb: 6, 9, 19;
-  --background-end-rgb: 10, 15, 29;
+  --background-start-rgb: 3, 5, 12;
+  --background-end-rgb: 7, 11, 25;
 }
 
 html {
@@ -15,84 +15,105 @@ html {
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: radial-gradient(
-    circle at 50% 0%,
-    #0c1427 0%,
-    #060913 70%,
-    #03050a 100%
-  );
+  background-color: #03050c;
+  background-image: 
+    radial-gradient(circle at 15% 10%, rgba(0, 245, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
   min-height: 100vh;
   overflow-x: hidden;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-/* Scrollbar personalizzata stile cyber */
+/* Scrollbar personalizzata stile cyber luxury */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060913;
+  background: #03050c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: linear-gradient(to bottom, #1e293b, #334155);
   border-radius: 9999px;
-  border: 2px solid #060913;
+  border: 2px solid #03050c;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f5ff;
+  background: linear-gradient(to bottom, #00f5ff, #8b5cf6);
 }
 
-/* Effetti di bagliore e pannelli di vetro */
+/* Griglia prospettica sottile di background */
+.cyber-grid-perspective {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 50%, transparent 100%);
+}
+
+/* Effetti di bagliore e pannelli di vetro 2.0 */
 .glass-panel {
-  background: rgba(14, 21, 38, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 15, 30, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-panel-interactive {
-  background: rgba(14, 21, 38, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 15, 30, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-interactive:hover {
-  border-color: rgba(0, 245, 255, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(0, 245, 255, 0.15);
+  border-color: rgba(0, 245, 255, 0.38);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(0, 245, 255, 0.2),
+    0 15px 40px -12px rgba(0, 245, 255, 0.18);
 }
 
 .text-glow-cyan {
-  text-shadow: 0 0 20px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 25px rgba(0, 245, 255, 0.45);
 }
 
 .text-glow-purple {
-  text-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+  text-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
 }
 
-.neon-border {
+/* Bordo luminoso animato (Border Beam) */
+@keyframes border-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animated-border-box {
   position: relative;
+  overflow: hidden;
 }
 
-.neon-border::before {
-  content: "";
+.animated-border-box::before {
+  content: '';
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
     rgba(0, 245, 255, 0.5),
-    rgba(139, 92, 246, 0.5)
+    transparent 30%,
+    transparent 50%,
+    rgba(139, 92, 246, 0.5),
+    transparent 80%
   );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  animation: border-spin 8s linear infinite;
   pointer-events: none;
 }
