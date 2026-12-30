@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   tagline: string;
   description: string;
-  category: 'all' | 'ai' | '3d' | 'fullstack';
+  category: 'all' | '3d' | 'fullstack' | 'apps';
   categoryLabel: string;
   tags: string[];
   metrics: string;
@@ -49,14 +49,63 @@ export const PROJECTS: Project[] = [
     title: 'Wild Sicily 3D',
     tagline: 'Esperienza web 3D interattiva dedicata al trekking e ai boschi della Sicilia',
     description:
-      'Applicazione web 3D immersiva progettata per esplorare itinerari di trekking e ambienti boschivi siciliani direttamente dal browser. Unisce esplorazione tridimensionale interattiva, interfaccia moderna e navigazione fluida su desktop e mobile.',
+      'Piattaforma web 3D immersiva per l’escursionismo e il turismo lento: offre una panoramica interattiva di sentieri e percorsi boschivi siciliani con scene tridimensionali in React Three Fiber e post-processing, ottimizzata per desktop e mobile.',
     category: '3d',
     categoryLabel: '3D & WebGL',
-    tags: ['3D Web', 'WebGL', 'Interactive Experience', 'Responsive UI', 'Vercel'],
+    tags: ['Next.js', 'TypeScript', 'React Three Fiber', 'Three.js', 'Postprocessing', 'Vercel'],
     metrics: 'Live 3D Demo',
     demoUrl: 'https://wild-sicily-3d.vercel.app/',
     githubUrl: 'https://github.com/GiuseppeRandazzo/sito-trekking-boschi',
     featured: true,
+  },
+  {
+    id: 'trailsync-ride',
+    title: 'TrailSync Ride',
+    tagline: 'Sistema Full-Stack e mobile per tour ciclistici auto-guidati',
+    description:
+      'Backend Django REST per parsing di tracce GPX, calcolo altimetrico e generazione tappe/guida via AI. Include app mobile React Native per attivazione prenotazione, mappa interattiva e contenuti geolocalizzati lungo il tragitto.',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack & AI',
+    tags: ['Python', 'Django REST', 'React Native', 'AI', 'GPX / Mappe'],
+    metrics: 'Full-Stack + Mobile',
+    githubUrl: 'https://github.com/GiuseppeRandazzo/TrailSync_Ride',
+  },
+  {
+    id: 'casting-board',
+    title: 'Casting Board',
+    tagline: 'Piattaforma web di casting teatrale per registi, attori e doppiatori',
+    description:
+      'Applicazione Full-Stack che connette compagnie teatrali e registi con artisti e doppiatori. Gestisce annunci, candidature, autenticazione JWT, upload media e profili professionali su Supabase ed Express.',
+    category: 'fullstack',
+    categoryLabel: 'Full-Stack & AI',
+    tags: ['TypeScript', 'Node.js', 'Express', 'Supabase', 'JWT', 'SCSS'],
+    metrics: 'Full-Stack Spettacolo',
+    githubUrl: 'https://github.com/GiuseppeRandazzo/Casting_Board',
+  },
+  {
+    id: 'vocal-timer',
+    title: 'Vocal Timer',
+    tagline: 'Tool web dedicato ad attori, doppiatori e public speaking',
+    description:
+      'Applicazione pensata per la gestione di sessioni di riscaldamento vocale, esercizi di dizione e studio di testi teatrali. Unisce state management reattivo con Zustand e interfaccia essenziale e rapida.',
+    category: 'apps',
+    categoryLabel: 'Voce & Teatro',
+    tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'Tailwind CSS'],
+    metrics: 'Tool Voce & Dizione',
+    githubUrl: 'https://github.com/GiuseppeRandazzo/Vocal_Timer',
+  },
+  {
+    id: 'il-teatro-nella-tua-citta',
+    title: 'Il Teatro nella Tua Città',
+    tagline: 'Web app Angular per scoprire gli spettacoli teatrali in scena',
+    description:
+      'Applicazione completa sviluppata in Angular per tenere traccia degli spettacoli teatrali nella propria città. Architettura a componenti modulari, routing, programmazione reattiva con RxJS e stili in SCSS.',
+    category: 'apps',
+    categoryLabel: 'Voce & Teatro',
+    tags: ['Angular', 'TypeScript', 'RxJS', 'SCSS'],
+    metrics: 'Live su GitHub Pages',
+    demoUrl: 'https://giusepperandazzo.github.io/Il_teatro_nella_tua_citta/',
+    githubUrl: 'https://github.com/GiuseppeRandazzo/Il_teatro_nella_tua_citta',
   },
 ];
 
@@ -66,29 +115,31 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     description: 'Interfacce reattive, moderne e mondi tridimensionali a 60fps.',
     skills: [
       { name: 'Next.js 14+ (App Router)', level: 'Avanzato', description: 'Server Components, Streaming, API Routes', highlight: true },
-      { name: 'React & TypeScript', level: 'Avanzato', description: 'Custom hooks, type safety rigoroso, performance', highlight: true },
-      { name: 'React Three Fiber & Three.js', level: 'Intermedio/Avanzato', description: 'Scene 3D, luci PBR, animazioni e shader', highlight: true },
-      { name: 'Tailwind CSS & Framer Motion', level: 'Avanzato', description: 'Design system moderni, microinterazioni e 3D Tilt' },
-      { name: 'Angular', level: 'Intermedio', description: 'Componenti modulari, RxJS, TypeScript' },
-      { name: 'HTML5, CSS3 & Responsive Design', level: 'Esperto', description: 'Semantica, accessibilità WCAG, Core Web Vitals' },
+      { name: 'React, TypeScript & JS (ES6+)', level: 'Avanzato', description: 'Custom hooks, type safety rigoroso, performance', highlight: true },
+      { name: 'React Three Fiber & Three.js', level: 'Intermedio/Avanzato', description: 'Scene 3D, luci PBR, animazioni e post-processing', highlight: true },
+      { name: 'Tailwind CSS, SCSS / Sass & Framer Motion', level: 'Avanzato', description: 'Design system moderni, microinterazioni e 3D Tilt' },
+      { name: 'Angular & RxJS', level: 'Intermedio', description: 'Componenti modulari, routing, flussi reattivi' },
+      { name: 'HTML5, CSS3 & Accessibilità WCAG / PA', level: 'Esperto', description: 'Semantica, inclusività digitale, Core Web Vitals', highlight: true },
     ],
   },
   {
     category: 'Backend, Database & Cloud',
-    description: 'Architetture robuste, persistenza dati e gestione serverless.',
+    description: 'Architetture robuste, API REST/GraphQL e persistenza dati.',
     skills: [
+      { name: 'Python & Django REST Framework', level: 'Avanzato', description: 'API backend, parsing GPX, logiche server-side', highlight: true },
       { name: 'Supabase & PostgreSQL', level: 'Avanzato', description: 'Row Level Security, triggers, indici, SQL', highlight: true },
-      { name: 'Node.js & Express / Serverless', level: 'Avanzato', description: 'REST APIs, middleware, autenticazione JWT' },
-      { name: 'Vercel Deployment & CI/CD', level: 'Avanzato', description: 'Serverless Edge, pipeline GitHub Actions', highlight: true },
-      { name: 'Git & Version Control', level: 'Avanzato', description: 'GitFlow, code review, merge strategies' },
+      { name: 'Node.js, Express & GraphQL', level: 'Avanzato', description: 'REST APIs, schemi GraphQL, autenticazione JWT', highlight: true },
+      { name: 'MySQL & Database Relazionali', level: 'Intermedio/Avanzato', description: 'Modellazione dati, query SQL e relazioni' },
+      { name: 'Vercel, Git & CI/CD', level: 'Avanzato', description: 'Deploy automatico, serverless, GitFlow' },
     ],
   },
   {
-    category: 'AI & Next-Gen Technologies',
-    description: 'Integrazione di modelli linguistici e flussi intelligenti.',
+    category: 'AI, Mobile & Next-Gen',
+    description: 'Integrazione LLM, app mobile e flussi intelligenti.',
     skills: [
-      { name: 'Google Gemini AI & LLM APIs', level: 'Avanzato', description: 'Integrazione inferenza veloce lato server, fallback multi-provider', highlight: true },
+      { name: 'Google Gemini AI & LLM APIs', level: 'Avanzato', description: 'Inferenza rapida lato server e fallback multi-provider', highlight: true },
       { name: 'Prompt Engineering & System Personas', level: 'Avanzato', description: 'Ottimizzazione istruzioni, guardrails' },
+      { name: 'React Native & Mappe Geolocalizzate', level: 'Intermedio', description: 'App mobile cross-platform e percorsi GPS', highlight: true },
       { name: 'RAG & Vector Embeddings', level: 'Intermedio', description: 'Connessione tra LLM e basi di conoscenza private' },
     ],
   },

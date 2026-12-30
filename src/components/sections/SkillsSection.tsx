@@ -10,6 +10,7 @@ import {
   Sparkles,
   Layers,
 } from "lucide-react";
+import TiltCard from "@/components/ui/TiltCard";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
 
 export default function SkillsSection() {
@@ -18,6 +19,13 @@ export default function SkillsSection() {
     <Database key="be" className="h-5 w-5 text-cyber-purple" />,
     <Cpu key="ai" className="h-5 w-5 text-emerald-400" />,
     <Mic2 key="voice" className="h-5 w-5 text-amber-400" />,
+  ];
+
+  const categoryGlares = [
+    "rgba(0, 245, 255, 0.14)",
+    "rgba(139, 92, 246, 0.16)",
+    "rgba(16, 185, 129, 0.15)",
+    "rgba(251, 191, 36, 0.14)",
   ];
 
   return (
@@ -54,7 +62,11 @@ export default function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="rounded-2xl border border-slate-800 bg-[#0a0f1d]/90 p-6 backdrop-blur-md hover:border-cyber-cyan/40 transition-all flex flex-col justify-between group shadow-lg">
+              className="h-full">
+              <TiltCard
+                tiltIntensity={4}
+                glareColor={categoryGlares[idx % categoryGlares.length]}
+                className="h-full rounded-2xl border border-slate-800 bg-[#0a0f1d]/95 p-6 hover:border-cyber-cyan/40 transition-colors flex flex-col justify-between group shadow-lg">
               <div>
                 {/* Header Categoria */}
                 <div className="flex items-center gap-3 mb-4">
@@ -78,14 +90,14 @@ export default function SkillsSection() {
                     <div
                       key={skill.name}
                       className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-3 hover:border-slate-700 transition-colors">
-                      <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
+                      <div className="flex items-start justify-between gap-2 text-xs font-semibold text-slate-200">
                         <span className="flex items-center gap-1.5">
                           {skill.highlight && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-cyber-cyan" />
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyber-cyan" />
                           )}
                           {skill.name}
                         </span>
-                        <span className="text-[10px] font-mono text-cyber-purple">
+                        <span className="shrink-0 text-[10px] font-mono text-cyber-purple text-right">
                           {skill.level}
                         </span>
                       </div>
@@ -104,6 +116,7 @@ export default function SkillsSection() {
                 </span>
                 <span>Verified</span>
               </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

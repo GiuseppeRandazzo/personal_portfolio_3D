@@ -10,6 +10,7 @@ import {
   Compass,
   CheckCircle2,
 } from "lucide-react";
+import TiltCard from "@/components/ui/TiltCard";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function AboutSection() {
@@ -18,7 +19,7 @@ export default function AboutSection() {
     "Grafica 3D interattiva con React Three Fiber e Three.js",
     "Type Safety rigoroso con TypeScript e architetture modulari",
     "Database scalabili su Supabase (PostgreSQL, RLS)",
-    "Integrazioni AI in tempo reale tramite Groq e modelli LLM",
+    "Integrazioni AI in tempo reale tramite Google Gemini AI e modelli LLM",
   ];
 
   const communicationPillars = [
@@ -63,8 +64,12 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl border border-cyber-cyan/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(0,245,255,0.12)] flex flex-col justify-between">
-            <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-cyan/15 blur-3xl" />
+            className="h-full">
+            <TiltCard
+              tiltIntensity={6}
+              glareColor="rgba(0, 245, 255, 0.14)"
+              className="h-full rounded-3xl border border-cyber-cyan/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(0,245,255,0.12)] hover:border-cyber-cyan/60 transition-colors flex flex-col justify-between">
+              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-cyan/15 blur-3xl" />
 
             <div className="space-y-6">
               <div className="flex items-center gap-3">
@@ -107,6 +112,7 @@ export default function AboutSection() {
               <span>Next.js • React • Three.js</span>
               <span className="text-cyber-cyan">60 FPS WebGL</span>
             </div>
+            </TiltCard>
           </motion.div>
 
           {/* Colonna 2: Il Professionista della Voce */}
@@ -115,8 +121,12 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="rounded-3xl border border-cyber-purple/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(139,92,246,0.12)] flex flex-col justify-between">
-            <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-purple/15 blur-3xl" />
+            className="h-full">
+            <TiltCard
+              tiltIntensity={6}
+              glareColor="rgba(139, 92, 246, 0.16)"
+              className="h-full rounded-3xl border border-cyber-purple/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(139,92,246,0.12)] hover:border-cyber-purple/60 transition-colors flex flex-col justify-between">
+              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-purple/15 blur-3xl" />
 
             <div className="space-y-6">
               <div className="flex items-center gap-3">
@@ -155,19 +165,15 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Visualizzatore animato ad onde vocali */}
+            {/* Visualizzatore animato ad onde vocali (solo transform scaleY -> zero reflow) */}
             <div className="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 h-10">
                 {[40, 75, 55, 90, 60, 80, 45, 95, 70, 50, 85, 60].map(
                   (h, i) => (
                     <motion.div
                       key={i}
                       animate={{
-                        height: [
-                          `${h * 0.3}px`,
-                          `${h * 0.4}px`,
-                          `${h * 0.25}px`,
-                        ],
+                        scaleY: [0.65, 1, 0.45],
                       }}
                       transition={{
                         duration: 1.2,
@@ -175,8 +181,11 @@ export default function AboutSection() {
                         repeatType: "reverse",
                         delay: i * 0.08,
                       }}
-                      className="w-1 rounded-full bg-gradient-to-t from-cyber-purple to-cyber-cyan"
-                      style={{ height: `${h * 0.3}px` }}
+                      className="w-1 rounded-full origin-center bg-gradient-to-t from-cyber-purple to-cyber-cyan"
+                      style={{
+                        height: `${Math.round(h * 0.38)}px`,
+                        willChange: "transform",
+                      }}
                     />
                   ),
                 )}
@@ -185,6 +194,7 @@ export default function AboutSection() {
                 Articolazione & Public Speaking
               </span>
             </div>
+            </TiltCard>
           </motion.div>
         </div>
       </div>

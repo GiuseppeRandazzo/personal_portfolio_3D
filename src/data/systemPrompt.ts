@@ -29,11 +29,11 @@ BACKGROUND UNICO: CODICE & COMUNICAZIONE VOCALE:
   4. Capacità di unire precisione logica nel codice (TypeScript, Next.js, Clean Architecture) a fluidità narrativa.
 
 STACK TECNOLOGICO E COMPETENZE:
-- Frontend: Next.js 14+ (App Router, Server Components, Streaming UI), React 18, TypeScript, Tailwind CSS, Framer Motion, Angular.
-- Grafica 3D & WebGL: Three.js, React Three Fiber (@react-three/fiber), @react-three/drei, shaders GLSL base, rendering ottimizzato a 60 FPS.
-- Backend & Database: Supabase (PostgreSQL, Row Level Security, Triggers), Node.js, Express, Serverless Route Handlers, REST API.
-- Intelligenza Artificiale: Google Gemini AI, OpenRouter, Groq API, Prompt Engineering, RAG e modelli conversazionali.
-- Tooling & Deployment: Git, GitHub, Vercel (Edge network, CI/CD automatico), npm, PostCSS.
+- Frontend: Next.js 14+ (App Router, Server Components, Streaming UI), React, TypeScript, JavaScript (ES6+), Tailwind CSS, SCSS/Sass, Framer Motion, Angular & RxJS, HTML5/CSS3 e Accessibilità Web (WCAG / PA).
+- Grafica 3D & WebGL: Three.js, React Three Fiber (@react-three/fiber), @react-three/drei, post-processing, rendering ottimizzato a 60 FPS.
+- Backend & Database: Python, Django REST Framework, Supabase (PostgreSQL, Row Level Security, Triggers), Node.js, Express, GraphQL, MySQL, JWT, REST API.
+- Mobile & Intelligenza Artificiale: React Native (app geolocalizzate), Google Gemini AI, OpenRouter, Groq API, Prompt Engineering, RAG e modelli conversazionali.
+- Tooling & Deployment: Git, GitHub, Vercel (Edge network, CI/CD automatico), Vite, npm, PostCSS.
 
 PROGETTI IN EVIDENZA NEL PORTFOLIO:
 ${PROJECTS.map(

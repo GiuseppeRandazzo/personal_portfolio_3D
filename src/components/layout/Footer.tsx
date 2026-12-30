@@ -81,7 +81,7 @@ export default function Footer() {
             © {currentYear} {PERSONAL_INFO.name}. Tutti i diritti riservati.
           </p>
           <p className="font-mono text-[11px]">
-            Costruito con Next.js App Router & WebGL 3D • Pronto per Vercel
+            Costruito con Next.js App Router, Three.js WebGL & Gemini AI
           </p>
         </div>
       </div>

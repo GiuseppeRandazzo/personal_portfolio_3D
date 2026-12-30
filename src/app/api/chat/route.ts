@@ -195,7 +195,7 @@ function buildFallbackReply(rawMessage: string): string {
       msg.includes("skill") ||
       msg.includes("language")
     ) {
-      return "My core stack focuses on **Next.js 14+ (App Router)**, **TypeScript**, **React**, **Tailwind CSS**, and **3D WebGL with React Three Fiber / Three.js**. On the backend and cloud side I work with **Supabase (PostgreSQL, RLS)**, Node.js serverless routes, and LLM integrations (Gemini AI / OpenRouter / Groq).";
+      return "My core stack focuses on **Next.js 14+ (App Router)**, **React**, **TypeScript**, **JavaScript (ES6+)**, **Angular**, **Tailwind CSS / SCSS**, **Web Accessibility (WCAG / PA)**, and **3D WebGL with React Three Fiber / Three.js**. On the backend, mobile, and AI side I work with **Python & Django REST**, **Node.js / Express**, **GraphQL**, **Supabase (PostgreSQL)**, **MySQL**, **React Native**, and LLM integrations (Gemini AI).";
     }
     if (
       msg.includes("remote") ||
@@ -221,7 +221,7 @@ function buildFallbackReply(rawMessage: string): string {
       msg.includes("ai") ||
       msg.includes("portfolio")
     ) {
-      return "In this portfolio I showcase **[Wild Sicily 3D](https://wild-sicily-3d.vercel.app/)**, an interactive 3D web experience dedicated to Sicilian trekking and forests (source code on [GitHub](https://github.com/GiuseppeRandazzo/sito-trekking-boschi)), alongside this **3D Personal Portfolio**. Scroll down to the **Projects** section to open the live demo!";
+      return "In this portfolio I feature **[Wild Sicily 3D](https://wild-sicily-3d.vercel.app/)** (live 3D trekking experience in React Three Fiber), alongside real GitHub projects including **TrailSync Ride** (Django REST + React Native + AI), **Casting Board** (casting platform for theater & dubbing), **Vocal Timer** (React tool for voice actors), and **[Il Teatro nella Tua Città](https://giusepperandazzo.github.io/Il_teatro_nella_tua_citta/)** (live Angular app on GitHub Pages). Scroll down to **Projects** to explore them!";
     }
     if (
       msg.includes("contact") ||
@@ -241,7 +241,7 @@ function buildFallbackReply(rawMessage: string): string {
     msg.includes("linguaggi") ||
     msg.includes("competenze")
   ) {
-    return "Il mio stack principale è incentrato su **Next.js 14+ (App Router)**, **TypeScript**, **React**, **Tailwind CSS** e grafica 3D con **React Three Fiber / Three.js**. Sul backend e cloud utilizzo **Supabase (PostgreSQL, RLS)**, Node.js e integrazioni AI (Google Gemini AI / OpenRouter / Groq).";
+    return "Il mio stack principale include **Next.js 14+ (App Router)**, **React**, **TypeScript**, **JavaScript (ES6+)**, **Angular**, **Tailwind CSS / SCSS**, **Accessibilità WCAG / PA** e **3D WebGL (React Three Fiber / Three.js)**. Sul backend, mobile e AI lavoro con **Python & Django REST**, **Node.js / Express**, **GraphQL**, **Supabase (PostgreSQL)**, **MySQL**, **React Native** e integrazioni LLM (Gemini AI).";
   }
   if (
     msg.includes("remoto") ||
@@ -267,7 +267,7 @@ function buildFallbackReply(rawMessage: string): string {
     msg.includes("ai") ||
     msg.includes("portfolio")
   ) {
-    return "In questo portfolio presento **[Wild Sicily 3D](https://wild-sicily-3d.vercel.app/)**, un'esperienza web 3D interattiva dedicata al trekking e ai boschi della Sicilia (codice su [GitHub](https://github.com/GiuseppeRandazzo/sito-trekking-boschi)), oltre a questo **Portfolio 3D**. Puoi aprire subito la demo live dalla sezione **Progetti 3D**!";
+    return "In questo portfolio trovi in evidenza **[Wild Sicily 3D](https://wild-sicily-3d.vercel.app/)** (esperienza 3D in React Three Fiber), insieme ad altri progetti reali su GitHub: **TrailSync Ride** (Django REST + React Native + AI), **Casting Board** (piattaforma casting teatrale), **Vocal Timer** (tool React per doppiatori) e **[Il Teatro nella Tua Città](https://giusepperandazzo.github.io/Il_teatro_nella_tua_citta/)** (live su GitHub Pages). Scorri fino alla sezione **Progetti**!";
   }
   if (
     msg.includes("contatt") ||

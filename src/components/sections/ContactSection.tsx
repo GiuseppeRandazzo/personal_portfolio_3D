@@ -14,6 +14,7 @@ import {
   Sparkles,
   Database,
 } from "lucide-react";
+import TiltCard from "@/components/ui/TiltCard";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { sendContactMessage } from "@/lib/supabaseClient";
 
@@ -119,7 +120,10 @@ export default function ContactSection() {
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-7 backdrop-blur-md space-y-6">
+            <TiltCard
+              disableTilt
+              glareColor="rgba(0, 245, 255, 0.12)"
+              className="rounded-3xl border border-slate-800 bg-slate-900/60 p-7 backdrop-blur-md space-y-6 hover:border-cyber-cyan/35 transition-colors">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <span>Canali Diretti</span>
                 <Sparkles className="h-4 w-4 text-cyber-cyan" />
@@ -196,7 +200,7 @@ export default function ContactSection() {
                   </span>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           </motion.div>
 
           {/* Colonna Destra: Form di Contatto Supabase */}
@@ -206,9 +210,13 @@ export default function ContactSection() {
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-3xl border border-slate-800 bg-slate-900/60 p-7 sm:p-8 backdrop-blur-md shadow-2xl space-y-5">
+            <TiltCard
+              disableTilt
+              glareColor="rgba(139, 92, 246, 0.12)"
+              className="rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-md shadow-2xl hover:border-cyber-purple/35 transition-colors">
+              <form
+                onSubmit={handleSubmit}
+                className="relative z-10 p-7 sm:p-8 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label
@@ -305,7 +313,8 @@ export default function ContactSection() {
                 <span>🔒 Dati protetti da Supabase RLS</span>
                 <span>Spam-free & riservatezza garantita</span>
               </div>
-            </form>
+              </form>
+            </TiltCard>
           </motion.div>
         </div>
       </div>
