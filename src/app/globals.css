@@ -96,3 +96,13 @@ body {
   mask-composite: exclude;
   pointer-events: none;
 }
+
+/* Nasconde la scrollbar mantenendo lo scorrimento fluido */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

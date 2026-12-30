@@ -5,19 +5,18 @@ import Footer from '@/components/layout/Footer';
 import RecruiterBot from '@/components/ai/RecruiterBot';
 
 export const metadata: Metadata = {
-  title: 'Giuseppe Randazzo | Front-End & 3D WebGL Developer',
+  title: 'Giuseppe Randazzo | Full-Stack & 3D WebGL Developer',
   description:
-    'Portfolio Personale 3D di Giuseppe Randazzo. Sviluppatore Front-End / Full-Stack specializzato in Next.js, Three.js, Groq AI e con background unico in dizione e doppiaggio.',
+    'Portfolio Personale 3D di Giuseppe Randazzo. Sviluppatore Full-Stack specializzato in Next.js, Three.js, Gemini AI e con background unico in dizione e doppiaggio.',
   keywords: [
     'Giuseppe Randazzo',
-    'Front-End Developer',
     'Full-Stack Developer',
     'Next.js 14',
     'React Three Fiber',
     'Three.js',
     '3D WebGL',
-    'Groq API',
-    'Llama 3',
+    'Gemini AI',
+    'AI Engineering',
     'Supabase',
     'Dizione e Doppiaggio',
     'Palermo Developer',
@@ -47,7 +46,7 @@ export default function RootLayout({
     <html lang="it" className="dark">
       <body className="bg-background text-slate-100 font-sans antialiased selection:bg-cyber-cyan selection:text-slate-950">
         {/* Griglia cyber e bagliore di background */}
-        <div className="fixed inset-0 pointer-events-none -z-10 bg-cyber-grid opacity-20" />
+        <div className="fixed inset-0 pointer-events-none -z-10 bg-cyber-grid bg-[size:48px_48px] opacity-30" />
 
         {/* Barra di Navigazione Fissa */}
         <Navbar />

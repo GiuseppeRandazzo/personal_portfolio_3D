@@ -21,11 +21,89 @@ interface Message {
   timestamp: string;
 }
 
+function isSafeUrl(url: string): boolean {
+  return (
+    url.startsWith("https://") ||
+    url.startsWith("http://") ||
+    url.startsWith("mailto:")
+  );
+}
+
+/**
+ * Renderizza in sicurezza un sottoinsieme di Markdown (**grassetto**, `codice`, [link](url))
+ * senza dipendenze esterne né dangerouslySetInnerHTML.
+ */
+function renderMessageContent(content: string, isUser: boolean): React.ReactNode {
+  const tokenRegex =
+    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(([^)\s]+)\))/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(content.slice(lastIndex, match.index));
+    }
+
+    const token = match[0];
+    const key = `md-${match.index}`;
+
+    if (token.startsWith("**") && token.endsWith("**")) {
+      parts.push(
+        <strong
+          key={key}
+          className={isUser ? "font-semibold" : "font-semibold text-white"}>
+          {token.slice(2, -2)}
+        </strong>,
+      );
+    } else if (token.startsWith("`") && token.endsWith("`")) {
+      parts.push(
+        <code
+          key={key}
+          className={
+            isUser
+              ? "rounded bg-white/15 px-1 py-0.5 font-mono text-[0.85em]"
+              : "rounded bg-slate-900/90 px-1 py-0.5 font-mono text-[0.85em] text-cyber-cyan"
+          }>
+          {token.slice(1, -1)}
+        </code>,
+      );
+    } else if (token.startsWith("[")) {
+      const closeBracket = token.indexOf("](");
+      const label = token.slice(1, closeBracket);
+      const url = match[2];
+      if (url && isSafeUrl(url)) {
+        parts.push(
+          <a
+            key={key}
+            href={url}
+            target={url.startsWith("mailto:") ? undefined : "_blank"}
+            rel={url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            className="underline text-cyber-cyan hover:text-white transition-colors">
+            {label}
+          </a>,
+        );
+      } else {
+        parts.push(label);
+      }
+    }
+
+    lastIndex = match.index + token.length;
+  }
+
+  if (lastIndex < content.length) {
+    parts.push(content.slice(lastIndex));
+  }
+
+  return parts;
+}
+
 export default function RecruiterBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [providerLabel, setProviderLabel] = useState("AI Assistant");
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -82,6 +160,10 @@ export default function RecruiterBot() {
 
       const data = await response.json();
 
+      if (typeof data.provider === "string" && data.provider.trim()) {
+        setProviderLabel(data.provider);
+      }
+
       const assistantMessage: Message = {
         id: "assistant-" + Date.now(),
         role: "assistant",
@@ -133,7 +215,7 @@ export default function RecruiterBot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {/* Finestra della Chat */}
       <AnimatePresence>
         {isOpen && (
@@ -142,7 +224,7 @@ export default function RecruiterBot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mb-4 flex h-[580px] w-[92vw] max-w-[420px] flex-col rounded-2xl border border-cyber-cyan/30 bg-[#0b1021]/95 shadow-[0_20px_60px_-15px_rgba(0,245,255,0.25)] backdrop-blur-xl sm:w-[420px]">
+            className="mb-4 flex h-[min(560px,calc(100vh-7rem))] w-[92vw] max-w-[420px] flex-col rounded-2xl border border-cyber-cyan/30 bg-[#0b1021]/95 shadow-[0_20px_60px_-15px_rgba(0,245,255,0.25)] backdrop-blur-xl sm:w-[420px]">
             {/* Header del Bot */}
             <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3 bg-gradient-to-r from-slate-900 via-surface-100 to-slate-900 rounded-t-2xl">
               <div className="flex items-center gap-3">
@@ -155,8 +237,8 @@ export default function RecruiterBot() {
                     <h3 className="font-semibold text-sm text-white">
                       Ask Giuseppe AI
                     </h3>
-                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.2 text-[10px] font-mono bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20">
-                      <Zap className="h-2.5 w-2.5" /> Groq Llama 3
+                    <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-mono bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20">
+                      <Zap className="h-2.5 w-2.5" /> {providerLabel}
                     </span>
                   </div>
                   <p className="text-xs text-slate-400">
@@ -167,14 +249,17 @@ export default function RecruiterBot() {
 
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={resetChat}
                   title="Azzera chat"
                   className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
                   <RotateCcw className="h-4 w-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
                   title="Chiudi"
+                  aria-label="Chiudi chat Ask Giuseppe AI"
                   className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
                   <X className="h-5 w-5" />
                 </button>
@@ -202,7 +287,7 @@ export default function RecruiterBot() {
                         : "bg-slate-800/80 text-slate-200 border border-slate-700/60"
                     }`}>
                     <div className="whitespace-pre-wrap break-words">
-                      {msg.content}
+                      {renderMessageContent(msg.content, msg.role === "user")}
                     </div>
                     <div
                       className={`text-[10px] mt-1 text-right font-mono ${
@@ -228,7 +313,7 @@ export default function RecruiterBot() {
                   <div className="h-2 w-2 rounded-full bg-cyber-cyan animate-bounce [animation-delay:0.2s]" />
                   <div className="h-2 w-2 rounded-full bg-cyber-cyan animate-bounce [animation-delay:0.4s]" />
                   <span className="text-slate-400 font-mono text-[11px] ml-1">
-                    Llama 3 elabora...
+                    AI in elaborazione...
                   </span>
                 </div>
               )}
@@ -240,10 +325,11 @@ export default function RecruiterBot() {
               <div className="text-[11px] font-mono text-slate-400 mb-1.5 flex items-center gap-1">
                 <span>💡 Domande rapide per recruiter:</span>
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-                {QUICK_PROMPTS.slice(0, 3).map((prompt, idx) => (
+              <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                {QUICK_PROMPTS.map((prompt, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => handleSendMessage(prompt)}
                     disabled={isLoading}
                     className="whitespace-nowrap rounded-full border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-[11px] text-slate-300 transition-colors hover:border-cyber-cyan hover:text-cyber-cyan hover:bg-slate-800 disabled:opacity-50">
@@ -266,8 +352,10 @@ export default function RecruiterBot() {
                   className="flex-1 rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-cyber-cyan focus:outline-none focus:ring-1 focus:ring-cyber-cyan transition-colors"
                 />
                 <button
+                  type="button"
                   onClick={() => handleSendMessage()}
                   disabled={!input.trim() || isLoading}
+                  aria-label="Invia messaggio"
                   className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-500 text-slate-950 font-medium hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_15px_rgba(0,245,255,0.3)]">
                   <Send className="h-4 w-4 text-slate-950" />
                 </button>
@@ -279,9 +367,11 @@ export default function RecruiterBot() {
 
       {/* Floating Action Button (Trigger) */}
       <motion.button
+        type="button"
+        aria-label={isOpen ? "Chiudi chat Ask Giuseppe AI" : "Apri chat Ask Giuseppe AI"}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen((prev) => !prev)}
         className="group relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyber-cyan via-blue-600 to-cyber-purple p-0.5 shadow-[0_0_25px_rgba(0,245,255,0.4)] transition-all hover:shadow-[0_0_35px_rgba(0,245,255,0.6)]">
         <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#090e1d] group-hover:bg-[#090e1d]/80 transition-colors">
           {isOpen ? (
@@ -296,7 +386,7 @@ export default function RecruiterBot() {
 
         {/* Pulse ring animato se l'utente non ha ancora interagito */}
         {!hasInteracted && !isOpen && (
-          <span className="absolute -inset-1 -z-10 rounded-2xl bg-cyber-cyan/30 animate-ping opacity-60" />
+          <span className="pointer-events-none absolute -inset-1 -z-10 rounded-2xl bg-cyber-cyan/30 animate-ping opacity-60" />
         )}
 
         {/* Badge "AI Recruiter" visibile su desktop */}

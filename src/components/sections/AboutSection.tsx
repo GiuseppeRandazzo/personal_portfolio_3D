@@ -3,11 +3,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  Code,
   Mic,
   Cpu,
   Layers,
-  Sparkles,
   Users,
   Compass,
   CheckCircle2,
@@ -61,9 +59,9 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {/* Colonna 1: L'Ingegnere del Software */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0.92, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
             className="rounded-3xl border border-cyber-cyan/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(0,245,255,0.12)] flex flex-col justify-between">
             <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-cyan/15 blur-3xl" />
@@ -113,9 +111,9 @@ export default function AboutSection() {
 
           {/* Colonna 2: Il Professionista della Voce */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0.92, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="rounded-3xl border border-cyber-purple/30 bg-slate-900/50 p-8 relative overflow-hidden backdrop-blur-md shadow-[0_10px_35px_-10px_rgba(139,92,246,0.12)] flex flex-col justify-between">
             <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-cyber-purple/15 blur-3xl" />

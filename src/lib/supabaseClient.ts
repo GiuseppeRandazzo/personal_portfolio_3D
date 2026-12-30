@@ -1,19 +1,24 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Estrazione delle variabili d'ambiente Supabase
+// Estrazione delle variabili d'ambiente Supabase (supporta sia publishable key sia legacy anon key)
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "";
 
 // Controllo per verificare se le credenziali sono state configurate correttamente
 export const isSupabaseConfigured =
   Boolean(supabaseUrl) &&
   Boolean(supabaseAnonKey) &&
   !supabaseUrl.includes("placeholder") &&
+  !supabaseUrl.includes("tuo-progetto") &&
+  !supabaseAnonKey.includes("tuo_anon_key") &&
   supabaseUrl.startsWith("http");
 
 if (!isSupabaseConfigured && typeof window !== "undefined") {
   console.warn(
-    "[Supabase] NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_ANON_KEY non configurati. Il form opererà in modalità simulazione.",
+    "[Supabase] NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY / NEXT_PUBLIC_SUPABASE_ANON_KEY non configurati. Il form opererà in modalità simulazione.",
   );
 }
 
@@ -48,17 +53,14 @@ export async function sendContactMessage(payload: ContactMessagePayload) {
     };
   }
 
-  const { data, error } = await supabase
-    .from("messages")
-    .insert([
-      {
-        name: payload.name.trim(),
-        email: payload.email.trim(),
-        message: payload.message.trim(),
-        status: "unread",
-      },
-    ])
-    .select();
+  const { error } = await supabase.from("messages").insert([
+    {
+      name: payload.name.trim(),
+      email: payload.email.trim(),
+      message: payload.message.trim(),
+      status: "unread",
+    },
+  ]);
 
-  return { data, error, isMock: false };
+  return { data: null, error, isMock: false };
 }

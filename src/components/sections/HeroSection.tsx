@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Bot,
   Code2,
   Sparkles,
   MapPin,
@@ -39,14 +38,14 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute top-1/3 -left-48 h-96 w-96 rounded-full bg-cyber-purple/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-10 -right-48 h-96 w-96 rounded-full bg-cyber-cyan/10 blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Colonna Sinistra: Testo di Presentazione e CTA */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-7 space-y-6 text-center lg:text-left">
+            initial={{ opacity: 0.92, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="lg:col-span-5 space-y-6 text-center lg:text-left">
             {/* Pill di localizzazione e status */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyber-cyan/30 bg-cyber-cyan/10 text-xs font-mono text-cyber-cyan shadow-[0_0_15px_rgba(0,245,255,0.15)]">
               <MapPin className="h-3.5 w-3.5 text-cyber-cyan" />
@@ -58,7 +57,7 @@ export default function HeroSection() {
               <h2 className="text-sm sm:text-base font-mono uppercase tracking-widest text-cyber-purple font-semibold">
                 {PERSONAL_INFO.role}
               </h2>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
+              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
                 {PERSONAL_INFO.name}
               </h1>
             </div>
@@ -116,23 +115,17 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Colonna Destra: Canvas 3D Interattivo */}
+          {/* Colonna Destra: Mini Villa 3D Interattiva (protagonista della Hero) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0.92, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-5 relative flex items-center justify-center">
-            {/* Cornice decorativa neon circolare */}
+            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+            className="lg:col-span-7 relative flex items-center justify-center">
+            {/* Cornice decorativa neon */}
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-cyber-cyan/15 via-transparent to-cyber-purple/15 blur-2xl" />
 
-            <div className="relative w-full h-[400px] sm:h-[480px] lg:h-[540px] rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm overflow-hidden flex items-center justify-center">
+            <div className="relative w-full h-[480px] sm:h-[560px] lg:h-[650px] min-h-[480px] rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm overflow-hidden flex items-center justify-center">
               <HeroCanvas />
-
-              {/* Suggerimento interazione 3D */}
-              <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full border border-slate-800 bg-[#060913]/80 backdrop-blur-md text-[11px] font-mono text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyber-cyan animate-ping" />
-                Muovi il cursore per ruotare la sfera 3D
-              </div>
             </div>
           </motion.div>
         </div>

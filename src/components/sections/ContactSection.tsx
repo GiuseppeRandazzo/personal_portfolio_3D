@@ -28,7 +28,6 @@ export default function ContactSection() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
-  const [isMock, setIsMock] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,22 +66,22 @@ export default function ContactSection() {
         );
       }
 
-      setIsMock(Boolean(result.isMock));
       setStatus("success");
       setStatusMessage(
         result.isMock
-          ? "Messaggio simulato inviato con successo! (Per salvare su PostgreSQL reale, inserisci le credenziali Supabase in .env.local)"
+          ? "Messaggio inviato in modalità simulata! (Per il salvataggio reale su PostgreSQL, configura le variabili Supabase)"
           : "Messaggio salvato con successo su Supabase! Ti risponderò al più presto.",
       );
 
       // Reset form
       setFormData({ name: "", email: "", message: "" });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Errore invio messaggio:", err);
       setStatus("error");
       setStatusMessage(
-        err.message ||
-          "Si è verificato un errore durante l’invio. Puoi contattarmi direttamente via email.",
+        err instanceof Error
+          ? err.message
+          : "Si è verificato un errore durante l’invio. Puoi contattarmi direttamente via email.",
       );
     }
   };
@@ -115,9 +114,9 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Colonna Sinistra: Informazioni e Dettagli */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
+            initial={{ opacity: 0.92, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-7 backdrop-blur-md space-y-6">
@@ -202,9 +201,9 @@ export default function ContactSection() {
 
           {/* Colonna Destra: Form di Contatto Supabase */}
           <motion.div
-            initial={{ opacity: 0, x: 25 }}
+            initial={{ opacity: 0.92, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-7">
             <form

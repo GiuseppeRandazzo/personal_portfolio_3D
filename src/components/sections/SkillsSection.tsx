@@ -9,7 +9,6 @@ import {
   Mic2,
   Sparkles,
   Layers,
-  CheckCircle,
 } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
 
@@ -51,9 +50,9 @@ export default function SkillsSection() {
           {SKILL_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={cat.category}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0.92, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="rounded-2xl border border-slate-800 bg-[#0a0f1d]/90 p-6 backdrop-blur-md hover:border-cyber-cyan/40 transition-all flex flex-col justify-between group shadow-lg">
               <div>

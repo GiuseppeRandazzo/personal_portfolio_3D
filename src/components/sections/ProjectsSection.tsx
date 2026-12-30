@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Sparkles, FolderGit2, Zap } from "lucide-react";
+import { ExternalLink, Github, FolderGit2, Zap } from "lucide-react";
 import TiltCard from "@/components/ui/TiltCard";
 import TechBadge from "@/components/ui/TechBadge";
 import { PROJECTS, Project } from "@/data/portfolioData";
@@ -19,8 +19,9 @@ export default function ProjectsSection() {
     { id: "fullstack", label: "Full-Stack & Supabase" },
   ];
 
+  const isSingleProject = PROJECTS.length === 1;
   const filteredProjects =
-    activeFilter === "all"
+    isSingleProject || activeFilter === "all"
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeFilter);
 
@@ -34,51 +35,66 @@ export default function ProjectsSection() {
             <span>Showcase Selezionato</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Progetti{" "}
-            <span className="bg-gradient-to-r from-cyber-cyan via-blue-400 to-cyber-purple bg-clip-text text-transparent">
-              3D, AI & Full-Stack
-            </span>
+            {isSingleProject ? (
+              <>
+                Progetto{" "}
+                <span className="bg-gradient-to-r from-cyber-cyan via-blue-400 to-cyber-purple bg-clip-text text-transparent">
+                  3D in Evidenza
+                </span>
+              </>
+            ) : (
+              <>
+                Progetti{" "}
+                <span className="bg-gradient-to-r from-cyber-cyan via-blue-400 to-cyber-purple bg-clip-text text-transparent">
+                  3D, AI & Full-Stack
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Ogni card è dotata di fisica d&apos;inclinazione{" "}
+            {isSingleProject ? "La card è dotata" : "Ogni card è dotata"} di fisica d&apos;inclinazione{" "}
             <strong className="text-cyber-cyan">3D Tilt</strong> interattiva.
-            Passa il cursore per esplorare le architetture, i metric highlight e
-            lo stack tecnologico.
+            Passa il cursore per esplorare l&apos;esperienza live e il codice sorgente su GitHub.
           </p>
         </div>
 
-        {/* Tab di Filtraggio */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-          {filterTabs.map((tab) => {
-            const isActive = activeFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
-                  isActive
-                    ? "text-slate-950 font-bold bg-cyber-cyan shadow-[0_0_20px_rgba(0,245,255,0.4)]"
-                    : "text-slate-300 bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:text-white"
-                }`}>
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Tab di Filtraggio (mostrati quando ci sono più progetti) */}
+        {!isSingleProject && (
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+            {filterTabs.map((tab) => {
+              const isActive = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                    isActive
+                      ? "text-slate-950 font-bold bg-cyber-cyan shadow-[0_0_20px_rgba(0,245,255,0.4)]"
+                      : "text-slate-300 bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:text-white"
+                  }`}>
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Griglia dei Progetti con Effetto Tilt 3D */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <AnimatePresence>
+        <div
+          className={
+            isSingleProject
+              ? "max-w-3xl mx-auto"
+              : "grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+          }>
+          <AnimatePresence initial={false}>
             {filteredProjects.map((project: Project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35 }}>
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}>
                 <TiltCard
                   tiltIntensity={12}
                   className="h-full border border-slate-800/90 bg-[#0a0f1e]/85 backdrop-blur-md p-6 sm:p-7 shadow-xl hover:border-cyber-cyan/50 transition-all flex flex-col justify-between group">
@@ -137,7 +153,7 @@ export default function ProjectsSection() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 text-xs text-slate-300 hover:text-white hover:border-slate-500 transition-colors">
                           <Github className="h-3.5 w-3.5" />
-                          <span>Codice</span>
+                          <span>Codice GitHub</span>
                         </a>
                       )}
                       {project.demoUrl && (
@@ -147,7 +163,7 @@ export default function ProjectsSection() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/30 text-xs text-cyber-cyan hover:bg-cyber-cyan/20 transition-colors">
                           <ExternalLink className="h-3.5 w-3.5" />
-                          <span>Esplora</span>
+                          <span>Apri Demo Live</span>
                         </a>
                       )}
                     </div>
@@ -160,7 +176,7 @@ export default function ProjectsSection() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

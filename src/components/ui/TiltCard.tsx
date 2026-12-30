@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -44,6 +50,7 @@ export default function TiltCard({
   // Coordinate del riflesso di luce in percentuale
   const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["0%", "100%"]);
   const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"]);
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX} ${glareY}, rgba(0, 245, 255, 0.14) 0%, transparent 60%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -74,22 +81,20 @@ export default function TiltCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{
+        transformPerspective: 1000,
         rotateX,
         rotateY,
-        transformStyle: "preserve-3d",
       }}
       className={`relative rounded-2xl transition-shadow duration-300 ${className}`}>
-      {/* Contenuto della Card con profondità Z */}
-      <div style={{ transform: "translateZ(20px)" }} className="h-full w-full">
-        {children}
-      </div>
+      {/* Contenuto della Card */}
+      <div className="h-full w-full">{children}</div>
 
       {/* Riflesso di luce olografico (Glare) che segue il cursore */}
       {isHovered && (
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
           style={{
-            background: `radial-gradient(circle at ${glareX} ${glareY}, rgba(0, 245, 255, 0.12) 0%, transparent 60%)`,
+            background: glareBackground,
           }}
         />
       )}

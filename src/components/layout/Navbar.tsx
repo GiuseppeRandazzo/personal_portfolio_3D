@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Linkedin, Menu, X, Sparkles, Terminal } from "lucide-react";
+import { Github, Linkedin, Menu, X, Terminal } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Navbar() {
@@ -21,7 +21,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "#hero" },
     { name: "Chi Sono", href: "#about" },
-    { name: "Progetti 3D & AI", href: "#projects" },
+    { name: "Progetti 3D", href: "#projects" },
     { name: "Competenze", href: "#skills" },
     { name: "Contatti", href: "#contact" },
   ];
@@ -47,7 +47,7 @@ export default function Navbar() {
                 <span className="h-1.5 w-1.5 rounded-full bg-cyber-cyan animate-pulse" />
               </span>
               <span className="text-[11px] font-mono text-slate-400">
-                Front-End & 3D Dev
+                Full-Stack & 3D Dev
               </span>
             </div>
           </Link>

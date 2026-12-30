@@ -1,5 +1,5 @@
 import React from "react";
-import { Github, Linkedin, Mail, MapPin, Radio, Terminal } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Terminal } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Footer() {
@@ -39,7 +39,7 @@ export default function Footer() {
               <span className="text-slate-300">Stato Sistema: Operativo</span>
             </div>
             <p className="text-[11px] text-slate-500 text-center font-mono">
-              Next.js 14 • R3F Three.js • Groq Llama 3 • Supabase
+              Next.js 14 • R3F Three.js • Gemini AI • Supabase
             </p>
           </div>
 
